@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-02T13:10:30.537Z",
+  "ranAt": "2026-12-03T17:24:08.484Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
@@ -31,18 +31,30 @@
       ],
       "maxStart": "2027-05-01T19:30:00-07:00"
     },
+    "Clark County": {
+      "ids": [
+        "series:Clark County|heritage holidays at clark county museum|county commissioners district g, parks and recreation",
+        "cc:/calendar/county-commissioners-district-g/120826-frosty-toes",
+        "cc:/calendar/county-commissioners-district-g/122326-deck-the-halls",
+        "cc:/calendar/county-commission-district-a/121926-mingle-with-kris-kringle",
+        "cc:/calendar/county-commissioners-district-c/121126-holiday-market",
+        "cc:/calendar/county-commissioners-district-e/121026-happy-holidales-parkdale",
+        "cc:/calendar/county-commissioners-district-e/121226-flannels-flapjacks"
+      ],
+      "maxStart": "2026-12-23T10:00:00-07:00"
+    },
     "City of Henderson": {
       "ids": [
         "series:City of Henderson|art exhibit nevada s cultural landscapes|city of henderson",
-        "series:City of Henderson|christmas story time cooking|city of henderson",
-        "series:City of Henderson|vegas thrill youth camp|city of henderson",
         "series:City of Henderson|art exhibit six ways of seeing|city of henderson",
+        "series:City of Henderson|christmas story time cooking|city of henderson",
         "hen:6314:2026-12-04",
         "series:City of Henderson|henderson farmers market|cornerstone park",
         "hen:6376:2026-12-05",
         "hen:6426:2026-12-05",
         "hen:6450:2026-12-05",
         "hen:6530:2026-12-09",
+        "hen:6548:2026-12-09",
         "hen:6538:2026-12-15",
         "hen:6558:2026-12-16",
         "hen:6565:2026-12-16",
