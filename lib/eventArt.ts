@@ -30,7 +30,8 @@ export type ArtTypeId =
   | "holiday"
   | "muertos"
   | "run"
-  | "renaissance";
+  | "renaissance"
+  | "hanukkah";
 
 export type ArtType = {
   id: ArtTypeId;
@@ -192,6 +193,12 @@ export const ART_TYPES: Record<ArtTypeId, ArtType> = {
     emoji: "🏃",
     gradient: "from-teal to-sunny",
   },
+  hanukkah: {
+    id: "hanukkah",
+    subject: "a Hanukkah scene with a glowing nine-branch menorah, wooden dreidels, gold chocolate coins and blue and silver Star of David decorations",
+    emoji: "🕎",
+    gradient: "from-grape to-teal",
+  },
   renaissance: {
     id: "renaissance",
     subject: "a Renaissance-fair scene with a striped tent, a kid knight, a princess and a little dragon",
@@ -209,16 +216,21 @@ const RUN = /\b\d+k\b|fun run|glow run|color run|marathon|walk-?a-?thon|\bwalk\s
 const MUERTOS = /muert|day of the dead|ofrenda|calavera/;
 const HALLOWEEN = /hallo|hollyween|-o-?ween|spook|trick.or.treat|trunk.or.treat|\bboo(\b|-|gie|levard)|haunt|zombie|monster mash|\bghosts?\b|creepy|mischief/;
 const HARVEST = /pumpkin|harvest|hay\s*ride|corn maze|orchard|\bfall fest|autumn|apple picking|thanksgiving|turkey/;
-const HOLIDAY = /christmas|holiday|santa|winter wonder|(holiday|christmas|festive|winter|magical)\s+lights|light (show|display)|festival of lights|hanukkah|menorah|kwanzaa|gingerbread|tree lighting|nutcracker|winter fest/;
+const HOLIDAY = /christmas|holiday|santa|winter wonder|(holiday|christmas|festive|winter|magical)\s+lights|light (show|display)|kwanzaa|gingerbread|tree lighting|nutcracker|winter fest/;
+// Hanukkah / Jewish-holiday events get their own blue, silver and gold art and
+// must never fall through to the Christmas-style "holiday" templates.
+const HANUKKAH = /\b(c?h[a]n{1,2}[u]k{1,2}[a]h?|janu[cç][aá]|menorah|dreid[e]?l|dreydel|latkes?|sufganiy\w*|maccabe\w*|festival of lights|jewish|judaism|shabbat|mitzvah|chabad|synagogue|passover|purim|seder)\b/;
 const RENAISSANCE = /renaissance|medieval|chivalry|\bknights?\b|castle|jousting|\bfaire\b/;
 
 // Title is matched first (specific activity beats a word in the blurb).
 const TITLE_RULES: [RegExp, ArtTypeId][] = [
+  [HANUKKAH, "hanukkah"],
   [RUN, "run"],
   [MUERTOS, "muertos"],
   [HALLOWEEN, "halloween"],
   [RENAISSANCE, "renaissance"],
   [HOLIDAY, "holiday"],
+  [/\bon ice\b|ice (show|theat(er|re))\b/, "theater"],
   // Book festivals / clubs are reading events, not carnivals.
   [/\bbook\s*(club|fest|fair)|bookapalooza|\bbooks?\b.*\bfestival\b|library after.?hours/, "storytime"],
   // Tabletop RPGs are board games, not video games or dragons.
@@ -257,6 +269,7 @@ const TITLE_RULES: [RegExp, ArtTypeId][] = [
 // Description is a fallback. Tightened so "teens", "ready", "outdoor", and
 // "games" in a kids-program blurb don't steal the type.
 const DESC_RULES: [RegExp, ArtTypeId][] = [
+  [HANUKKAH, "hanukkah"],
   [/\byoga\b/, "yoga"],
   [/kids?\s*cafe|\bcafe\b|three square|\bmeals?\b/, "food"],
   [/farmer['’]?s?\s*market/, "market"],
@@ -301,8 +314,74 @@ export function subjectFor(title: string, description = ""): string {
   return artTypeFor(title, description).subject;
 }
 
-export function artTemplateSrc(typeId: ArtTypeId): string {
-  return `/type/${typeId}/1024.webp?v=${ART_TEMPLATES_VERSION}`;
+export function artTemplateSrc(typeId: ArtTypeId, variant = 0): string {
+  return variant > 0
+    ? `/type/${typeId}/${variant}/1024.webp?v=${ART_POOL_VERSION}`
+    : `/type/${typeId}/1024.webp?v=${ART_TEMPLATES_VERSION}`;
+}
+
+// ── Art pool ───────────────────────────────────────────────────────────────
+// Busy categories have several interchangeable illustrations so a page of
+// twenty storytimes doesn't repeat one picture. Variant 0 is the original
+// template (type/<id>/<w>.webp); variants 1..N-1 live at
+// type/<id>/<n>/<w>.webp. The counts include variant 0.
+export const ART_POOL_VERSION = "2";
+export const ART_POOL_SIZE: Partial<Record<ArtTypeId, number>> = {
+  holiday: 6,
+  art: 4,
+  storytime: 4,
+  celebration: 5,
+  stem: 3,
+  music: 3,
+  food: 3,
+  theater: 3,
+  hanukkah: 6,
+};
+
+export function artPoolSize(typeId: ArtTypeId): number {
+  return ART_POOL_SIZE[typeId] ?? 1;
+}
+
+function hash32(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Deterministic variant for every event. Each event starts from a hash of its
+ * own id; events of one type are then walked in start-time order (ties by id)
+ * and nudged so two consecutive events of the same type never share a picture.
+ * The result only depends on the data, so an event keeps its image from load to
+ * load. Pass every approved record (not just the listed ones) so expiring
+ * events don't reshuffle the survivors.
+ */
+export function assignArtVariants(
+  items: { id: string; start: string; typeId: ArtTypeId }[],
+): Map<string, number> {
+  const byType = new Map<ArtTypeId, { id: string; start: string }[]>();
+  for (const it of items) {
+    if (artPoolSize(it.typeId) < 2) continue;
+    const list = byType.get(it.typeId);
+    if (list) list.push(it);
+    else byType.set(it.typeId, [it]);
+  }
+  const out = new Map<string, number>();
+  for (const [typeId, list] of byType) {
+    const n = artPoolSize(typeId);
+    list.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.id < b.id ? -1 : 1));
+    let prev = -1;
+    for (const it of list) {
+      let v = hash32(it.id) % n;
+      if (v === prev) v = (v + 1 + (hash32(it.id + "x") % (n - 1))) % n;
+      out.set(it.id, v);
+      prev = v;
+    }
+  }
+  return out;
 }
 
 // Hand-picked per-event art, e.g. a fresh GPT illustration made for a
@@ -315,7 +394,7 @@ export const EVENT_ART_OVERRIDES: Record<string, string> = {
 };
 
 /** Path (relative to the image CDN) of an event's card art. */
-export function eventArtSrc(eventId: string, typeId: ArtTypeId): string {
+export function eventArtSrc(eventId: string, typeId: ArtTypeId, variant = 0): string {
   const v = EVENT_ART_OVERRIDES[eventId];
-  return v ? `/event/${eventId}/1024.webp?v=${v}` : artTemplateSrc(typeId);
+  return v ? `/event/${eventId}/1024.webp?v=${v}` : artTemplateSrc(typeId, variant);
 }

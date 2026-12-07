@@ -391,3 +391,15 @@ html[lang="es"] .nf-lang-es { display: block; }
   content-visibility: auto;
   contain-intrinsic-size: auto 1400px;
 }
+
+/* Holiday and fall guides: no one-word last lines, balanced headings */
+.guide-prose p,
+.guide-prose li,
+.guide-prose dd {
+  text-wrap: pretty;
+}
+.guide-prose h2,
+.guide-prose h3,
+.guide-prose h4 {
+  text-wrap: balance;
+}

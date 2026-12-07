@@ -4,7 +4,7 @@ import { MOCK_EVENTS } from "./mock-events";
 import { NEIGHBORHOODS, parsePriceTier, type AgeTierId, type NeighborhoodId } from "./constants";
 import { nextOccurrenceISO, isListedEvent } from "./recurrence";
 import type { Lang } from "./i18n";
-import { artTypeFor, eventArtSrc } from "./eventArt";
+import { artTypeFor, assignArtVariants, eventArtSrc } from "./eventArt";
 import { getSnapshotRecords } from "./snapshot";
 import { safeHttpUrl } from "./httpUrl";
 
@@ -39,7 +39,7 @@ function parseNeighborhood(raw: unknown): NeighborhoodId {
   return KNOWN_HOODS.has(id) ? (id as NeighborhoodId) : "unknown";
 }
 
-function mapRecord(rec: AirtableRecord): KidEvent | null {
+function mapRecord(rec: AirtableRecord, variant = 0): KidEvent | null {
   const f = rec.fields;
   if (!f.Title || !f.Start) return null;
   const art = artTypeFor(String(f.Title), String(f.Description || ""));
@@ -62,7 +62,7 @@ function mapRecord(rec: AirtableRecord): KidEvent | null {
     priceTier: parsePriceTier(f.PriceTier),
     priceText: f.PriceText ? String(f.PriceText) : undefined,
     url: safeHttpUrl(f.Url ? String(f.Url) : undefined),
-    image: `${IMG_CDN}${eventArtSrc(rec.id, art.id)}`,
+    image: `${IMG_CDN}${eventArtSrc(rec.id, art.id, variant)}`,
     source: String(f.Source || "Community"),
     indoor: f.Indoor == null ? undefined : Boolean(f.Indoor),
     recurrence: f.Recurrence ? String(f.Recurrence) : undefined,
@@ -96,9 +96,34 @@ function listableRecord(rec: AirtableRecord, now: number): boolean {
   return Number.isFinite(last) && last > now - LISTABLE_PAST_MS;
 }
 
-function toEvents(records: AirtableRecord[], lang: Lang): KidEvent[] {
+// Art-pool variant per event (see assignArtVariants in lib/eventArt.ts). Worked
+// out once per snapshot over EVERY approved record, so an event keeps the same
+// picture on every page and every load.
+const variantCache = new WeakMap<AirtableRecord[], Map<string, number>>();
+function variantsFor(all: AirtableRecord[]): Map<string, number> {
+  let hit = variantCache.get(all);
+  if (!hit) {
+    hit = assignArtVariants(
+      all
+        .filter((r) => r.fields.Title && r.fields.Start)
+        .map((r) => ({
+          id: r.id,
+          start: String(r.fields.Start),
+          typeId: artTypeFor(String(r.fields.Title), String(r.fields.Description || "")).id,
+        })),
+    );
+    variantCache.set(all, hit);
+  }
+  return hit;
+}
+
+function toEvents(records: AirtableRecord[], lang: Lang, all: AirtableRecord[] = records): KidEvent[] {
+  const variants = variantsFor(all);
   return localize(
-    records.map(mapRecord).filter((e): e is KidEvent => e !== null).sort(byNextOccurrence),
+    records
+      .map((r) => mapRecord(r, variants.get(r.id) ?? 0))
+      .filter((e): e is KidEvent => e !== null)
+      .sort(byNextOccurrence),
     lang,
   );
 }
@@ -135,7 +160,7 @@ export const getEvents = cache(async (lang: Lang = "en"): Promise<KidEvent[]> =>
   const records = await snapshotRecords();
   if (records === null) return failClosed() ? [] : mockEvents(lang).filter((e) => isListedEvent(e));
   const now = Date.now();
-  return toEvents(records.filter((r) => listableRecord(r, now)), lang).filter((e) => isListedEvent(e));
+  return toEvents(records.filter((r) => listableRecord(r, now)), lang, records).filter((e) => isListedEvent(e));
 });
 
 const AIRTABLE_ID = /^rec[a-zA-Z0-9]{10,}$/;
@@ -157,7 +182,7 @@ export const lookupEvent = cache(async (id: string, lang: Lang = "en"): Promise<
   if (records === null) return { kind: "missing" };
   const rec = records.find((r) => r.id === id);
   if (!rec) return { kind: "gone" }; // deleted, rejected, archived or unapproved
-  const event = mapRecord(rec);
+  const event = mapRecord(rec, variantsFor(records).get(rec.id) ?? 0);
   if (!event) return { kind: "gone" };
   return { kind: "ok", event: localize([event], lang)[0] };
 });
@@ -179,5 +204,5 @@ export const getEventsByIds = cache(async (ids: string[], lang: Lang = "en"): Pr
   const records = await snapshotRecords();
   if (records === null) return [];
   const want = new Set(uniq);
-  return toEvents(records.filter((r) => want.has(r.id)), lang);
+  return toEvents(records.filter((r) => want.has(r.id)), lang, records);
 });

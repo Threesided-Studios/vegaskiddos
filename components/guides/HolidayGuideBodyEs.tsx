@@ -1,4 +1,4 @@
-import { Cloud, Star } from "@/components/Doodles";
+import { Star } from "@/components/Doodles";
 import type { GuideAge, GuideVenue } from "@/lib/fall-guide-data";
 import { HOLIDAY_URLS } from "@/lib/holiday-guide-data";
 import {
@@ -40,7 +40,7 @@ function venueItemProps(id: string) {
 function VenueNameList({ age }: { age: GuideAge }) {
   const venues = VENUES.filter((venue) => venue.ages.includes(age));
   return (
-    <ul className="mt-2 list-disc space-y-1 pl-6 text-ink/80">
+    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
       {venues.map((venue) => (
         <li key={venue.id} {...guideItemProps(venue)}>
           <a href={`#${venue.id}`} className={linkClass}>
@@ -70,9 +70,8 @@ export function HolidayGuideBodyEs() {
         />
       </figure>
 
-      <div className="relative overflow-hidden rounded-blob bg-gradient-to-br from-teal/20 via-sunny/20 to-coral/20 p-6 shadow-card">
-        <Star className="pointer-events-none absolute -right-2 -top-2 h-16 w-16 rotate-12 text-sunny/30" />
-        <Cloud className="pointer-events-none absolute bottom-2 left-4 h-12 w-16 text-teal/20" />
+      <div className="relative mb-2 mt-6 overflow-hidden rounded-blob bg-gradient-to-br from-teal/20 via-sunny/20 to-coral/20 p-5 pr-16 shadow-card sm:p-6 sm:pr-20">
+        <Star aria-hidden className="pointer-events-none absolute right-4 top-4 h-10 w-10 rotate-12 opacity-40" />
         <p className="relative text-lg leading-relaxed text-ink/80">
           Seis semanas, cuatro fiestas, unas vacaciones de invierno. El valle se ilumina y el
           calendario se llena solo.
@@ -91,7 +90,7 @@ export function HolidayGuideBodyEs() {
           Usa los filtros de abajo para acotar por edad, presupuesto y vecindario, o toca una zona
           del mapa. Empieza amplio y luego afina cuando veas qué cabe en tu semana.
         </p>
-        <ol className="mt-3 list-decimal space-y-1 pl-6 text-ink/80">
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-ink/80 marker:font-700 marker:text-ink/50">
           <li>
             Elige una ficha de <span className="font-700">edad</span>.
           </li>
@@ -127,7 +126,7 @@ export function HolidayGuideBodyEs() {
             {band.id === "toddler" && (
               <>
                 <p className="mt-3 font-700 text-ink/80">Buenas opciones (confirma antes de ir):</p>
-                <ul className="mt-2 list-disc space-y-1 pl-6 text-ink/80">
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
                   <li {...venueItemProps("glittering-lights")}>
                     <a href="#glittering-lights" className={linkClass}>
                       Glittering Lights
@@ -196,9 +195,9 @@ export function HolidayGuideBodyEs() {
         <p className="text-ink/80">
           Cada evento está escrito una sola vez. Los nombres en las edades saltan a esa tarjeta.
         </p>
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           {VENUES.map((venue) => (
-            <VenueCard key={venue.id} venue={venue} />
+            <VenueCard key={venue.id} venue={venue} compact />
           ))}
         </div>
       </GuideSection>
@@ -210,10 +209,10 @@ export function HolidayGuideBodyEs() {
             className="rounded-blob border border-teal/20 bg-white/80 p-4"
           >
             <h3 className="font-display text-lg font-600 text-ink">🆓 Gratis (o entrada gratis)</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/80">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-snug text-ink/80 marker:text-ink/40">
               <li>
-                <GuideLink href={HOLIDAY_URLS.winterfest}>Henderson WinterFest</GuideLink> 3 y 4 de
-                diciembre: encendido del árbol y desfile de luces
+                <GuideLink href={HOLIDAY_URLS.winterfest}>Henderson WinterFest</GuideLink> (3 y 4 de
+                diciembre, ya terminó este año): encendido del árbol y desfile de luces
               </li>
               <li>
                 <GuideLink href={HOLIDAY_URLS.downtownSummerlin}>Downtown Summerlin</GuideLink>{" "}
@@ -240,7 +239,7 @@ export function HolidayGuideBodyEs() {
             className="rounded-blob border border-coral/20 bg-white/80 p-4"
           >
             <h3 className="font-display text-lg font-600 text-ink">💳 De pago</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/80">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-snug text-ink/80 marker:text-ink/40">
               <li>
                 <GuideLink href={HOLIDAY_URLS.ethelM}>Ethel M Holiday Cactus Garden</GuideLink> ($3
                 por persona; menores de 2 años y personas de 65 años o más entran gratis)
@@ -274,7 +273,7 @@ export function HolidayGuideBodyEs() {
 
       <GuideSection title="Por vecindario" wash="sunny" matchRequired>
         <FallGuideNeighborhoodMap labels={HOLIDAY_ES_MAP} />
-        <div className="mt-6 space-y-6">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {holidayNeighborhoodsEs().map((hood) => {
             const hoodVenues = hood.venueIds
               .map((id) => holidayVenueEsById(id))
@@ -284,7 +283,7 @@ export function HolidayGuideBodyEs() {
                 key={hood.id}
                 id={`hood-${hood.id}`}
                 data-guide-hood-block={hood.id}
-                className="rounded-blob border border-ink/10 bg-white/90 p-5 shadow-card"
+                className="rounded-blob border border-ink/10 bg-white/90 p-4 shadow-card sm:p-5"
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -295,7 +294,7 @@ export function HolidayGuideBodyEs() {
                   </span>
                   <h3 className="font-display text-lg font-600 text-ink">{hood.title}</h3>
                 </div>
-                <ul className="mt-3 list-disc space-y-1 pl-6 text-ink/80">
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
                   {hoodVenues.map((venue) => (
                     <li key={venue.id}>
                       <GuideLink href={venue.url}>{venue.name}</GuideLink>
@@ -365,7 +364,7 @@ export function HolidayGuideBodyEs() {
       </GuideSection>
 
       <GuideSection title="Las fechas que mueven todo" wash="cream">
-        <ul className="list-disc space-y-1 pl-6 text-ink/80">
+        <ul className="list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
           <li>
             <span className="font-700">Acción de Gracias:</span> jueves 26 de noviembre. Los museos
             y Springs Preserve cierran ese día.

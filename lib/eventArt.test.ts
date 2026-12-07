@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { artTypeFor } from "./eventArt";
+import { artTypeFor, assignArtVariants, artPoolSize } from "./eventArt";
 
 function typeId(title: string, description = "") {
   return artTypeFor(title, description).id;
@@ -97,5 +97,41 @@ describe("artTypeFor", () => {
     assert.equal(typeId("Club STEAM"), "stem");
     assert.equal(typeId("Un-Leashed Pet Market"), "animals");
     assert.equal(typeId("Handmade Crafts & Gift Market"), "market");
+  });
+});
+
+describe("Hanukkah art and the art pool", () => {
+  it("routes Hanukkah and Jewish events to hanukkah art, never the Christmas holiday art", () => {
+    for (const title of [
+      "Hanukkah Celebration",
+      "Lake Las Vegas Chanukah Celebration 2026",
+      "Menorah Lighting Ceremony | District at Green Valley Ranch",
+      "Hanukkah: Festival of Light and Freedom",
+      "Club 12 & Club 13: Parent + Kid Bar/Bat Mitzvah Club",
+      "Hanukkah Holiday Lights Party",
+    ]) {
+      assert.equal(typeId(title), "hanukkah", title);
+    }
+    assert.equal(typeId("Christmas Tree Lighting"), "holiday");
+    assert.equal(typeId("Photos with Santa"), "holiday");
+  });
+
+  it("assigns art variants deterministically and never repeats on consecutive same-type events", () => {
+    const items = Array.from({ length: 60 }, (_, i) => ({
+      id: `rec${String(i).padStart(14, "0")}`,
+      start: `2026-12-${String((i % 28) + 1).padStart(2, "0")}T18:00:00.000Z`,
+      typeId: "storytime" as const,
+    }));
+    const a = assignArtVariants(items);
+    const b = assignArtVariants([...items].reverse());
+    assert.deepEqual([...a.entries()].sort(), [...b.entries()].sort());
+    const sorted = [...items].sort((x, y) => (x.start < y.start ? -1 : x.start > y.start ? 1 : x.id < y.id ? -1 : 1));
+    for (let i = 1; i < sorted.length; i++) assert.notEqual(a.get(sorted[i].id), a.get(sorted[i - 1].id));
+    for (const v of a.values()) assert.ok(v >= 0 && v < artPoolSize("storytime"));
+    assert.ok(new Set(a.values()).size === artPoolSize("storytime"));
+  });
+
+  it("has no pool for types without extra art", () => {
+    assert.equal(assignArtVariants([{ id: "recA", start: "2026-12-01", typeId: "yoga" }]).size, 0);
   });
 });

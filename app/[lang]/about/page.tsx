@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { t, type Lang } from "@/lib/i18n";
 import { langAlternates } from "@/lib/seo";
 
@@ -10,7 +11,7 @@ export async function generateMetadata({
   const { lang } = (await params) as { lang: Lang };
   const es = lang === "es";
   return {
-    title: es ? "Acerca de — Vegas Kiddos" : "About — Vegas Kiddos",
+    title: es ? "Acerca de | Vegas Kiddos" : "About | Vegas Kiddos",
     description: es
       ? "Por qué creamos Vegas Kiddos, quién está detrás y cómo mantenemos los eventos seguros para niños y al día."
       : "Why we built Vegas Kiddos, who's behind it, and how we keep the listings kid-safe and current.",
@@ -33,6 +34,22 @@ export default async function AboutPage({
       <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/80">
         <p>{t(lang, "ab_lead")}</p>
         <p>{t(lang, "ab_p2")}</p>
+        <section className="rounded-blob border border-ink/10 bg-white p-6 shadow-card sm:p-7">
+          <h2 className="font-display text-2xl font-600 text-ink">
+            {t(lang, "ab_story_h")} 👋
+          </h2>
+          <div className="mt-3 space-y-3 text-base leading-relaxed">
+            <p>{t(lang, "ab_story_p1")}</p>
+            <p>{t(lang, "ab_story_p2")}</p>
+            <p>{t(lang, "ab_story_p3")}</p>
+          </div>
+          <Link
+            href="/donate"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sunny px-5 font-800 text-ink shadow-pop ring-1 ring-coral/30 transition hover:bg-sunny-dark"
+          >
+            🧃 {t(lang, "ab_story_cta")} →
+          </Link>
+        </section>
         <h2 className="pt-2 font-display text-2xl font-600 text-ink">
           {t(lang, "ab_sources_h")}
         </h2>

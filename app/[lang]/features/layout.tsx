@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { lang } = (await params) as { lang: Lang };
   const es = lang === "es";
   return {
-    title: es ? "Vota por funciones — Vegas Kiddos" : "Vote on Features — Vegas Kiddos",
+    title: es ? "Vota por funciones | Vegas Kiddos" : "Vote on Features | Vegas Kiddos",
     description: es
       ? "Ayuda a dar forma a Vegas Kiddos. Vota lo que construimos a continuación, o sugiere tu propia idea."
       : "Help shape Vegas Kiddos. Vote on what we build next, or suggest your own idea.",

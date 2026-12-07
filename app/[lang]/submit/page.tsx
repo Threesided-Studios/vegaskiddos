@@ -117,13 +117,17 @@ export default function SubmitPage() {
           </Labeled>
           <Labeled label="Does it repeat?">
             <select name="repeats" className={field} defaultValue="once">
-              <option value="once">One-time event</option>
+              <option value="once">One-time event (or a run of a few days)</option>
               <option value="weekly">Every week (same day)</option>
-              <option value="daily">Every day</option>
+              <option value="daily">Every day, ongoing with no end</option>
               <option value="monthly">Every month</option>
             </select>
           </Labeled>
         </div>
+
+        <Labeled label="Ends (optional, for shows or festivals that run several days)">
+          <input name="end" type="datetime-local" className={field} />
+        </Labeled>
 
         <Labeled label="Neighborhood *">
           <select name="neighborhood" required className={field} defaultValue="">

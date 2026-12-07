@@ -19,7 +19,7 @@ export function GuideLink({
   );
 }
 
-export function VenueCard({ venue }: { venue: GuideVenue }) {
+export function VenueCard({ venue, compact = false }: { venue: GuideVenue; compact?: boolean }) {
   return (
     <article
       id={venue.id}
@@ -27,7 +27,9 @@ export function VenueCard({ venue }: { venue: GuideVenue }) {
       data-age={venue.ages.join(" ")}
       data-price={venue.price}
       data-hood={venue.hoods.join(" ")}
-      className={`scroll-mt-24 rounded-blob border-2 bg-white p-5 shadow-card ${
+      className={`scroll-mt-24 rounded-blob border-2 bg-white shadow-card ${
+        compact ? "p-4" : "p-5"
+      } ${
         venue.featured ? "border-coral/30" : "border-ink/10"
       }`}
     >
@@ -39,7 +41,9 @@ export function VenueCard({ venue }: { venue: GuideVenue }) {
           height={800}
           loading="lazy"
           decoding="async"
-          className="mb-4 aspect-[3/2] h-auto w-full max-w-full rounded-[1.5rem] object-cover"
+          className={`h-auto w-full max-w-full object-cover ${
+            compact ? "mb-3 aspect-[2/1] rounded-2xl" : "mb-4 aspect-[3/2] rounded-[1.5rem]"
+          }`}
         />
       )}
       <div className="flex items-start gap-3">
@@ -99,7 +103,7 @@ export function GuideSection({
   children: React.ReactNode;
 }) {
   const washes = {
-    white: "bg-white/70",
+    white: "bg-white",
     coral: "bg-coral/10",
     teal: "bg-teal/10",
     sunny: "bg-sunny/15",
@@ -109,7 +113,7 @@ export function GuideSection({
   return (
     <section
       id={id}
-      className={`-mx-4 px-4 py-8 sm:-mx-6 sm:px-6 ${washes[wash]}`}
+      className={`-mx-4 px-4 py-8 sm:-mx-6 sm:px-6 sm:py-10 ${washes[wash]}`}
       {...(matchRequired ? { "data-guide-match-required": true } : {})}
     >
       <h2 className="font-display text-2xl font-600 text-ink">{title}</h2>
