@@ -20,6 +20,7 @@ export const STRINGS = {
   nav_events: { en: "Events", es: "Eventos" },
   nav_ideas: { en: "Ideas", es: "Ideas" },
   nav_about: { en: "About", es: "Acerca de" },
+  nav_partners: { en: "Partners", es: "Socios" },
   nav_add: { en: "+ Add an event", es: "+ Añadir evento" },
   nav_add_short: { en: "+ Add", es: "+ Añadir" },
   nav_donate: { en: "Donate", es: "Donar" },
@@ -124,8 +125,8 @@ export const STRINGS = {
   // ── About page ──
   ab_title: { en: "About", es: "Acerca de" },
   ab_lead: {
-    en: "Vegas Kiddos is a free resource that helps Las Vegas parents find safe, age-appropriate events for their children — every day of the week.",
-    es: "Vegas Kiddos es un recurso gratuito que ayuda a los padres de Las Vegas a encontrar eventos seguros y apropiados para la edad de sus hijos — todos los días de la semana.",
+    en: "Vegas Kiddos is a free resource that helps Las Vegas parents find safe, age-appropriate events for their children, every day of the week.",
+    es: "Vegas Kiddos es un recurso gratuito que ayuda a los padres de Las Vegas a encontrar eventos seguros y apropiados para la edad de sus hijos, todos los días de la semana.",
   },
   ab_p2: {
     en: "We pull events from local libraries, parks & rec departments, children's museums, and trusted community submissions, then sort them by age, price, and neighborhood so you can find the right thing for your little one in seconds.",
@@ -137,10 +138,27 @@ export const STRINGS = {
   ab_src_3: { en: "City & County Parks & Recreation calendars", es: "Calendarios de Parques y Recreación de la ciudad y el condado" },
   ab_src_4: { en: "DISCOVERY Children's Museum, Springs Preserve, and more", es: "DISCOVERY Children's Museum, Springs Preserve y más" },
   ab_src_5: { en: "Community submissions from parents & local organizers", es: "Aportes de la comunidad: padres y organizadores locales" },
+  ab_story_h: { en: "Who we are", es: "Quiénes somos" },
+  ab_story_p1: {
+    en: "We're Adam and Michelle Aragon, two Las Vegas parents raising a one-year-old. Vegas Kiddos started because we wanted things to do with our kid and couldn't find them in one place.",
+    es: "Somos Adam y Michelle Aragon, dos papás de Las Vegas que están criando a un bebé de un año. Vegas Kiddos nació porque queríamos encontrar cosas que hacer con nuestro hijo y no las encontrábamos en un solo lugar.",
+  },
+  ab_story_p2: {
+    en: "We were tired of bouncing between flyers, Facebook groups and library links that no longer worked, just to find a storytime. So we built the thing we wished existed, and we keep it free for every Vegas family.",
+    es: "Estábamos cansados de rebotar entre volantes, grupos de Facebook y enlaces de bibliotecas que ya no funcionaban, solo para encontrar una hora del cuento. Así que construimos lo que deseábamos que existiera, y lo mantenemos gratis para cada familia de Las Vegas.",
+  },
+  ab_story_p3: {
+    en: "It's a nap-time and late-night project. No ads, no popups and no selling your data. If it helped you find something fun to do with your kids, we'd love to hear about it.",
+    es: "Es un proyecto de siestas y desvelos. Sin anuncios, sin ventanas emergentes y sin vender tus datos. Si te ayudó a encontrar algo divertido que hacer con tus hijos, nos encantaría saberlo.",
+  },
+  ab_story_cta: {
+    en: "Read more of our story and see how to help keep it free",
+    es: "Lee más de nuestra historia y mira cómo ayudar a mantenerlo gratis",
+  },
   ab_safety_h: { en: "A note on safety", es: "Una nota sobre seguridad" },
   ab_safety_p: {
-    en: "We focus on family-friendly, kid-safe programming. Listings are aggregated from public sources — please always confirm the details with the venue before you go.",
-    es: "Nos enfocamos en actividades familiares y seguras para niños. Los listados se recopilan de fuentes públicas — confirma siempre los detalles con el lugar antes de ir.",
+    en: "We focus on family-friendly, kid-safe programming. Listings are aggregated from public sources, so please always confirm the details with the venue before you go.",
+    es: "Nos enfocamos en actividades familiares y seguras para niños. Los listados se recopilan de fuentes públicas, así que confirma siempre los detalles con el lugar antes de ir.",
   },
 
   // ── Contact page ──

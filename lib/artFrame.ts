@@ -36,15 +36,55 @@ const BOX: Record<string, [number, number, number, number]> = {
   run: [60, 559, 29, 405],
 };
 
+// Art-pool variants (type/<id>/<n>/<w>.webp, see lib/eventArt.ts), measured the
+// same way. Keys are "<type>/<variant>"; hanukkah/0 is its base file.
+const VARIANT_BOX: Record<string, [number, number, number, number]> = {
+  "art/1": [21, 614, 1, 413],
+  "art/2": [9, 631, 119, 426],
+  "art/3": [88, 551, 10, 426],
+  "celebration/1": [66, 588, 0, 423],
+  "celebration/2": [44, 591, 8, 386],
+  "celebration/3": [50, 588, 14, 426],
+  "celebration/4": [8, 632, 3, 426],
+  "food/1": [19, 628, 21, 426],
+  "food/2": [33, 639, 0, 404],
+  "hanukkah/0": [42, 622, 21, 411],
+  "hanukkah/1": [0, 639, 0, 426],
+  "hanukkah/2": [81, 526, 4, 426],
+  "hanukkah/3": [55, 581, 13, 426],
+  "hanukkah/4": [0, 639, 0, 417],
+  "hanukkah/5": [32, 609, 0, 418],
+  "holiday/1": [30, 609, 0, 415],
+  "holiday/2": [41, 575, 26, 426],
+  "holiday/3": [0, 639, 11, 426],
+  "holiday/4": [7, 639, 0, 425],
+  "holiday/5": [25, 623, 15, 370],
+  "music/1": [61, 561, 8, 426],
+  "music/2": [56, 582, 52, 384],
+  "stem/1": [7, 633, 41, 415],
+  "stem/2": [43, 604, 0, 414],
+  "storytime/1": [58, 538, 33, 394],
+  "storytime/2": [39, 595, 0, 416],
+  "storytime/3": [87, 560, 29, 385],
+  "theater/1": [67, 558, 0, 426],
+  "theater/2": [60, 577, 17, 404],
+};
+
 export function artTypeFromSrc(src: string): string | undefined {
   return /\/type\/([a-z0-9-]+)\//.exec(src)?.[1];
+}
+
+function artBoxFor(src: string): [number, number, number, number] | undefined {
+  const m = /\/type\/([a-z0-9-]+)\/(?:(\d+)\/)?\d+\.webp/.exec(src);
+  if (!m) return undefined;
+  return VARIANT_BOX[`${m[1]}/${m[2] || 0}`] ?? (m[2] ? undefined : BOX[m[1]]);
 }
 
 export type ArtFrame = { zoom: number; cx: number; cy: number };
 
 /** Zoom factor (relative to the card width) and art centre (0–1) for a type. */
 export function artFrame(src: string): ArtFrame {
-  const box = BOX[artTypeFromSrc(src) || ""];
+  const box = artBoxFor(src);
   if (!box) return { zoom: 1, cx: 0.5, cy: 0.5 };
   const [x0, x1, y0, y1] = box;
   const zoom = Math.min(MAX_ZOOM, ART_W / (x1 - x0 + 1));

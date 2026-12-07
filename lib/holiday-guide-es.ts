@@ -104,7 +104,7 @@ const VENUE_ES: Record<string, { name: string; blurb: string; alt?: string; fact
     blurb: "Evento gratis de la ciudad: encendido del árbol una noche y desfile de luces la siguiente.",
     alt: "Ilustración de una plaza con un árbol navideño iluminado, un desfile de luces y drones de colores en el cielo de la tarde",
     facts: [
-      { label: "Fechas", value: "3 y 4 de diciembre de 2026 (City of Henderson, vía FOX5 el 6 de noviembre de 2026)" },
+      { label: "Fechas", value: "3 y 4 de diciembre de 2026, ya terminó este año (City of Henderson, vía FOX5 el 6 de noviembre de 2026). Pendiente de 2027" },
       { label: "Horario", value: "Jueves 3 de diciembre: encendido del árbol y show de drones, de 5 a 7:30 p.m. Viernes 4 de diciembre: Electric Light Parade, de 6:30 a 8:30 p.m." },
       { label: "Precio", value: "Gratis. Este año no hay transporte de enlace. El estacionamiento es limitado, así que llega temprano" },
       { label: "Dónde", value: "Water Street Plaza, 240 S. Water St., Henderson" },
@@ -118,7 +118,7 @@ const VENUE_ES: Record<string, { name: string; blurb: string; alt?: string; fact
       { label: "Desfile", value: "Viernes y sábado a las 6 p.m., del 20 de noviembre al 19 de diciembre de 2026. No hay desfile el 27 de noviembre. Gratis (anuncio oficial de 2026)" },
       { label: "Rock Rink", value: "Del 13 de noviembre de 2026 al 18 de enero de 2027. Renta de patines $22, con precios especiales en fechas selectas" },
       { label: "Santa y el tren", value: "Santa Chalet todos los días del 13 de noviembre al 24 de diciembre. Paquetes de fotos desde $39.99. Tren Jupiter Express, $7 por persona, desde el 13 de noviembre" },
-      { label: "Consejo", value: "Fotos con Santa en un horario más tranquilo para los sentidos: sábado 5 de diciembre, de 10 a.m. a mediodía. Hanukkah con Jewish Nevada: domingo 6 de diciembre, de 4 a 6 p.m." },
+      { label: "Consejo", value: "Hanukkah con Jewish Nevada: domingo 6 de diciembre, de 4 a 6 p.m." },
     ],
   },
   "springs-preserve": {

@@ -1,4 +1,4 @@
-import { Cloud, Star } from "@/components/Doodles";
+import { Star } from "@/components/Doodles";
 import type { GuideAge, GuideVenue } from "@/lib/fall-guide-data";
 import {
   HOLIDAY_AGE_BANDS,
@@ -37,7 +37,7 @@ function venueItemProps(id: string) {
 function VenueNameList({ age }: { age: GuideAge }) {
   const venues = HOLIDAY_VENUES.filter((venue) => venue.ages.includes(age));
   return (
-    <ul className="mt-2 list-disc space-y-1 pl-6 text-ink/80">
+    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
       {venues.map((venue) => (
         <li key={venue.id} {...guideItemProps(venue)}>
           <a href={`#${venue.id}`} className={linkClass}>
@@ -66,9 +66,8 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
         />
       </figure>
 
-      <div className="relative overflow-hidden rounded-blob bg-gradient-to-br from-teal/20 via-sunny/20 to-coral/20 p-6 shadow-card">
-        <Star className="pointer-events-none absolute -right-2 -top-2 h-16 w-16 rotate-12 text-sunny/30" />
-        <Cloud className="pointer-events-none absolute bottom-2 left-4 h-12 w-16 text-teal/20" />
+      <div className="relative mb-2 mt-6 overflow-hidden rounded-blob bg-gradient-to-br from-teal/20 via-sunny/20 to-coral/20 p-5 pr-16 shadow-card sm:p-6 sm:pr-20">
+        <Star aria-hidden className="pointer-events-none absolute right-4 top-4 h-10 w-10 rotate-12 opacity-40" />
         <p className="relative text-lg leading-relaxed text-ink/80">
           Six weeks, four holidays, one winter break. The valley lights up and the calendar fills
           itself.
@@ -86,7 +85,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
           Use the filters below to narrow by age, budget, and neighborhood, or tap a zone on the
           map. Start broad, then tighten once you see what fits your week.
         </p>
-        <ol className="mt-3 list-decimal space-y-1 pl-6 text-ink/80">
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-ink/80 marker:font-700 marker:text-ink/50">
           <li>Pick an <span className="font-700">age band</span> chip.</li>
           <li>Choose <span className="font-700">free</span> or <span className="font-700">paid</span>.</li>
           <li>
@@ -115,7 +114,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
             {band.id === "toddler" && (
               <>
                 <p className="mt-3 font-700 text-ink/80">Good fits (verify before you go):</p>
-                <ul className="mt-2 list-disc space-y-1 pl-6 text-ink/80">
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
                   <li {...venueItemProps("glittering-lights")}>
                     <a href="#glittering-lights" className={linkClass}>
                       Glittering Lights
@@ -183,9 +182,9 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
         <p className="text-ink/80">
           Each event is written up once. The names in the age bands jump to that card.
         </p>
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           {HOLIDAY_VENUES.map((venue) => (
-            <VenueCard key={venue.id} venue={venue} />
+            <VenueCard key={venue.id} venue={venue} compact />
           ))}
         </div>
       </GuideSection>
@@ -197,10 +196,10 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
             className="rounded-blob border border-teal/20 bg-white/80 p-4"
           >
             <h3 className="font-display text-lg font-600 text-ink">🆓 Free (or free entry)</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/80">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-snug text-ink/80 marker:text-ink/40">
               <li>
-                <GuideLink href={HOLIDAY_URLS.winterfest}>Henderson WinterFest</GuideLink> Dec 3–4:
-                tree lighting and light parade
+                <GuideLink href={HOLIDAY_URLS.winterfest}>Henderson WinterFest</GuideLink> (Dec 3–4,
+                already over this year): tree lighting and light parade
               </li>
               <li>
                 <GuideLink href={HOLIDAY_URLS.downtownSummerlin}>Downtown Summerlin</GuideLink>{" "}
@@ -222,7 +221,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
             className="rounded-blob border border-coral/20 bg-white/80 p-4"
           >
             <h3 className="font-display text-lg font-600 text-ink">💳 Paid</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink/80">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-snug text-ink/80 marker:text-ink/40">
               <li>
                 <GuideLink href={HOLIDAY_URLS.ethelM}>Ethel M Holiday Cactus Garden</GuideLink> ($3
                 per person; under 2 and 65+ free)
@@ -256,7 +255,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
 
       <GuideSection title="By neighborhood" wash="sunny" matchRequired>
         <FallGuideNeighborhoodMap />
-        <div className="mt-6 space-y-6">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {HOLIDAY_NEIGHBORHOODS.map((hood) => {
             const hoodVenues = hood.venueIds.map((id) => holidayVenueById(id)).filter(Boolean);
             return (
@@ -264,7 +263,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
                 key={hood.id}
                 id={`hood-${hood.id}`}
                 data-guide-hood-block={hood.id}
-                className="rounded-blob border border-ink/10 bg-white/90 p-5 shadow-card"
+                className="rounded-blob border border-ink/10 bg-white/90 p-4 shadow-card sm:p-5"
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -275,7 +274,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
                   </span>
                   <h3 className="font-display text-lg font-600 text-ink">{hood.title}</h3>
                 </div>
-                <ul className="mt-3 list-disc space-y-1 pl-6 text-ink/80">
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
                   {hoodVenues.map((v) => (
                     <li key={v!.id}>
                       <GuideLink href={v!.url}>{v!.name}</GuideLink>
@@ -342,7 +341,7 @@ export function HolidayGuideBody({ lang = "en" }: { lang?: Lang }) {
       </GuideSection>
 
       <GuideSection title="The dates that move everything" wash="cream">
-        <ul className="list-disc space-y-1 pl-6 text-ink/80">
+        <ul className="list-disc space-y-1.5 pl-5 text-ink/80 marker:text-ink/40">
           <li>
             <span className="font-700">Thanksgiving:</span> Thu, Nov 26. Museums and the Springs
             Preserve close for the day.

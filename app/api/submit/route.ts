@@ -43,6 +43,7 @@ export async function POST(req: Request) {
     Address: String(body.address || ""),
     Neighborhood: String(body.neighborhood || ""),
     Start: String(body.start),
+    ...(body.end && String(body.end) > String(body.start) ? { End: String(body.end) } : {}),
     AgeTiers: Array.isArray(body.ageTiers) ? body.ageTiers.map(String) : [],
     ...(submittedPrice === "unknown" ? {} : { PriceTier: submittedPrice }),
     Url: String(body.url || ""),

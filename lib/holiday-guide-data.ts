@@ -116,7 +116,7 @@ export const HOLIDAY_VENUES: GuideVenue[] = [
       alt: "Illustrated city plaza with a glowing holiday tree, a light parade, and small colorful drones in the evening sky",
     },
     facts: [
-      { label: "Dates", value: "Dec 3–4, 2026 (City of Henderson, via FOX5 Nov 6, 2026)" },
+      { label: "Dates", value: "Dec 3–4, 2026, already over this year (City of Henderson, via FOX5 Nov 6, 2026). Watch for 2027" },
       { label: "Hours", value: "Thu Dec 3: tree lighting and drone show, 5–7:30 p.m. Fri Dec 4: Electric Light Parade, 6:30–8:30 p.m." },
       { label: "Price", value: "Free. No shuttle this year; parking is limited, so arrive early" },
       { label: "Where", value: "Water Street Plaza, 240 S. Water St., Henderson" },
@@ -139,7 +139,7 @@ export const HOLIDAY_VENUES: GuideVenue[] = [
       { label: "Parade", value: "Fri–Sat 6 p.m., Nov 20–Dec 19, 2026; no parade on Nov 27. Free (official 2026 announcement)" },
       { label: "Rock Rink", value: "Nov 13, 2026–Jan 18, 2027. Skate rentals $22, with special pricing on select dates" },
       { label: "Santa and train", value: "Santa Chalet daily Nov 13–Dec 24, photo packages from $39.99. Jupiter Express train $7 a person, beginning Nov 13" },
-      { label: "Tip", value: "Sensory-friendly Santa photos: Sat Dec 5, 10 a.m.–noon. Hanukkah with Jewish Nevada: Sun Dec 6, 4–6 p.m." },
+      { label: "Tip", value: "Hanukkah with Jewish Nevada: Sun Dec 6, 4–6 p.m." },
     ],
   },
   {
