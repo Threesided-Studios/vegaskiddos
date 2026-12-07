@@ -103,14 +103,19 @@ const variantCache = new WeakMap<AirtableRecord[], Map<string, number>>();
 function variantsFor(all: AirtableRecord[]): Map<string, number> {
   let hit = variantCache.get(all);
   if (!hit) {
+    // Walk the events in the same order the listing shows them (next
+    // occurrence), so two neighbouring cards of the same kind never share art.
+    const ordered = all
+      .map((r) => mapRecord(r, 0))
+      .filter((e): e is KidEvent => e !== null)
+      .map((e) => ({ e, key: nextOccurrenceISO(e.start, e.recurrence, e.canceledDates) }))
+      .sort((a, b) => a.key.localeCompare(b.key) || a.e.id.localeCompare(b.e.id));
     hit = assignArtVariants(
-      all
-        .filter((r) => r.fields.Title && r.fields.Start)
-        .map((r) => ({
-          id: r.id,
-          start: String(r.fields.Start),
-          typeId: artTypeFor(String(r.fields.Title), String(r.fields.Description || "")).id,
-        })),
+      ordered.map(({ e }, i) => ({
+        id: e.id,
+        start: String(i).padStart(6, "0"),
+        typeId: artTypeFor(e.title, e.description).id,
+      })),
     );
     variantCache.set(all, hit);
   }
