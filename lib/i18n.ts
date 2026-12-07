@@ -188,8 +188,8 @@ export const STRINGS = {
   // ── Features / ideas page ──
   ft_h: { en: "Help shape Vegas Kiddos", es: "Ayuda a dar forma a Vegas Kiddos" },
   ft_intro: {
-    en: "Vote on what we build next — or pitch your own idea. The most-loved ideas jump to the top of our list.",
-    es: "Vota por lo que construimos a continuación — o propón tu propia idea. Las ideas más queridas suben a lo más alto de nuestra lista.",
+    en: "Vote on what we build next, or pitch your own idea. The most-loved ideas jump to the top of our list.",
+    es: "Vota por lo que construimos a continuación, o propón tu propia idea. Las ideas más queridas suben a lo más alto de nuestra lista.",
   },
   ft_suggest: { en: "💡 Suggest an idea", es: "💡 Propón una idea" },
   ft_idea_title_ph: { en: "Your idea in a sentence", es: "Tu idea en una frase" },
@@ -197,7 +197,7 @@ export const STRINGS = {
   ft_add: { en: "Add my idea", es: "Agregar mi idea" },
   ft_adding: { en: "Adding…", es: "Agregando…" },
   ft_loading: { en: "Loading ideas…", es: "Cargando ideas…" },
-  ft_empty: { en: "No ideas yet — be the first!", es: "Aún no hay ideas — ¡sé el primero!" },
+  ft_empty: { en: "No ideas yet. Be the first!", es: "Aún no hay ideas. ¡Sé el primero!" },
   ft_footer: { en: "Your vote really does steer the roadmap.", es: "Tu voto sí guía nuestro plan." },
   ft_status_idea: { en: "idea", es: "idea" },
   ft_status_planned: { en: "planned", es: "planeado" },
@@ -205,8 +205,8 @@ export const STRINGS = {
   ft_status_shipped: { en: "shipped", es: "lanzado" },
   ft_shipped_h: { en: "Success! 🎉", es: "¡Listo! 🎉" },
   ft_shipped_intro: {
-    en: "Ideas your votes helped us build — already live on the site.",
-    es: "Ideas que sus votos ayudaron a construir — ya están en vivo.",
+    en: "Ideas your votes helped us build, already live on the site.",
+    es: "Ideas que sus votos ayudaron a construir, ya en vivo.",
   },
   ft_success_badge: { en: "Success!", es: "¡Listo!" },
 
