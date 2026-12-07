@@ -57,6 +57,7 @@ export function HolidayGuideBodyEs() {
   const board = holidayBoardEs();
   return (
     <>
+      <div className="mb-6 flex flex-col gap-6">
       <figure className="overflow-hidden rounded-blob shadow-card">
         <img
           src="/guides/holiday-2026/holiday-guide-2026-hero.webp"
@@ -70,7 +71,7 @@ export function HolidayGuideBodyEs() {
         />
       </figure>
 
-      <div className="relative mb-2 mt-6 overflow-hidden rounded-blob bg-gradient-to-br from-teal/20 via-sunny/20 to-coral/20 p-5 pr-16 shadow-card sm:p-6 sm:pr-20">
+      <div className="relative overflow-hidden rounded-blob bg-gradient-to-br from-teal/20 via-sunny/20 to-coral/20 p-5 pr-14 shadow-card sm:p-6 sm:pr-16">
         <Star aria-hidden className="pointer-events-none absolute right-4 top-4 h-10 w-10 rotate-12 opacity-40" />
         <p className="relative text-lg leading-relaxed text-ink/80">
           Seis semanas, cuatro fiestas, unas vacaciones de invierno. El valle se ilumina y el
@@ -83,6 +84,7 @@ export function HolidayGuideBodyEs() {
           2026 todavía están saliendo, incluido el listado oficial de Noon Year&apos;s Eve del
           museo, así que revisa otra vez la semana que vayas.
         </p>
+      </div>
       </div>
 
       <GuideSection id="how-to" title="Cómo usar esta guía" wash="white">

@@ -1,4 +1,4 @@
-import { Cloud, Star } from "@/components/Doodles";
+import { Star } from "@/components/Doodles";
 import {
   AGE_BANDS,
   BOARD_ITEMS,
@@ -19,14 +19,13 @@ import { GuideLink, GuideSection, VenueCard } from "./fall-guide-ui";
 export function FallHalloweenGuideBody() {
   return (
     <>
-      <div className="relative overflow-hidden rounded-blob bg-gradient-to-br from-coral/20 via-sunny/20 to-teal/20 p-6 shadow-card">
-        <Star className="pointer-events-none absolute -right-2 -top-2 h-16 w-16 rotate-12 text-coral/20" />
-        <Cloud className="pointer-events-none absolute bottom-2 left-4 h-12 w-16 text-teal/20" />
+      <div className="relative mb-6 overflow-hidden rounded-blob bg-gradient-to-br from-coral/20 via-sunny/20 to-teal/20 p-5 pr-14 shadow-card sm:p-6 sm:pr-16">
+        <Star aria-hidden className="pointer-events-none absolute right-4 top-4 h-10 w-10 rotate-12 opacity-40" />
         <p className="relative text-lg leading-relaxed text-ink/80">
           Cooler nights. Costume aisles. A calendar that fills up if you let it.
         </p>
         <p className="relative mt-3 text-ink/80">
-          A plain parent guide to fall and Halloween around the valley — sorted by age, free vs paid,
+          A plain parent guide to fall and Halloween around the valley, sorted by age, free vs paid,
           and neighborhood. We pull from the same kid-safe lane as Vegas Kiddos. Venue facts below
           are verified where noted.
         </p>
@@ -34,7 +33,7 @@ export function FallHalloweenGuideBody() {
 
       <GuideSection id="how-to" title="How to use this" wash="white">
         <p className="text-ink/80">
-          Use the filters below to narrow by age, budget, and neighborhood — or tap a zone on the
+          Use the filters below to narrow by age, budget, and neighborhood, or tap a zone on the
           map. Start broad, then tighten once you see what fits your week.
         </p>
         <ol className="mt-3 list-decimal space-y-1 pl-6 text-ink/80">

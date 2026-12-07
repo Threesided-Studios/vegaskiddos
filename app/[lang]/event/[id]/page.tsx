@@ -16,6 +16,7 @@ import { eventOgImageMeta, eventOgImageUrl } from "@/lib/ogEvent";
 import { nextOccurrenceISO, laDateKey, eventHasEnded } from "@/lib/recurrence";
 import { AdminEventControls } from "@/components/AdminEventControls";
 import { t, ageLabel, priceLabel, hoodLabel, type Lang } from "@/lib/i18n";
+import { eventImageUrl } from "@/components/EventThumb";
 
 // ISR on demand (revalidate 10 min). Do not prebuild every event permalink:
 // hundreds of pages × locales made CI hang on OpenNext's R2 cache populate.
@@ -225,12 +226,12 @@ export default async function EventPage({
       )}
 
       <div className={`mt-4 overflow-hidden rounded-blob border bg-white shadow-card ${event.canceled ? "border-coral-dark/30" : "border-ink/10"}`}>
-        {event.image ? (
+        {
           // Shorter banner than the 3:2 art, so the title overlay still fits
           // without the hero eating the viewport.
           <div className="relative h-[274px] w-full overflow-hidden bg-sand sm:h-[338px]">
             <Image
-              src={event.image}
+              src={eventImageUrl(event)}
               alt={event.venue ? `${event.title} — ${event.venue}` : event.title}
               fill
               priority
@@ -260,29 +261,7 @@ export default async function EventPage({
               </p>
             </div>
           </div>
-        ) : (
-          <div className={`bg-gradient-to-br p-8 text-white ${event.canceled ? "from-ink/70 to-ink/50 grayscale" : "from-teal to-grape"}`}>
-            <p className="text-sm font-700 uppercase tracking-wide text-white/80">
-              {event.recurrence ? `${t(lang, "ev_next")} ` : ""}{formatWhen(whenStart, lang)}
-              {event.end && !event.recurrence ? ` – ${formatWhen(event.end, lang).split(", ").pop()}` : ""}
-            </p>
-            {event.recurrence && (
-              <span className="mt-2 inline-block rounded-full bg-white/25 px-3 py-1 text-sm font-800">
-                {t(lang, "ev_repeats")} {event.recurrence}
-              </span>
-            )}
-            <h1 className="mt-2 font-display text-3xl font-700 sm:text-4xl">
-              {event.title}
-            </h1>
-            <p className="mt-2 text-white/90">
-              📍               {event.venue ? (
-                <Link href={venuePath(venueSlug(event.venue), lang)} className="underline decoration-white/40 underline-offset-2 hover:decoration-white">
-                  {event.venue}
-                </Link>
-              ) : "Las Vegas"}
-            </p>
-          </div>
-        )}
+        }
 
         <div className="p-5 sm:p-7">
           <div className="grid grid-cols-2 gap-2">

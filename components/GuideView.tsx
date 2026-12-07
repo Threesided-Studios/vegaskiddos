@@ -33,9 +33,9 @@ export function GuideView({
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 pb-10 pt-4 sm:px-6 sm:pb-12 sm:pt-5">
       <JsonLd data={[articleLd, crumbs]} />
-      <Link href="/" className="inline-flex min-h-[44px] items-center text-sm font-700 text-teal-btn hover:underline">
+      <Link href="/" className="inline-flex min-h-11 items-center text-sm font-700 text-teal-btn hover:underline">
         {backLabel}
       </Link>
 
@@ -55,12 +55,12 @@ export function GuideView({
         </aside>
       )}
 
-      <header className="mt-6">
-        <h1 className="font-display text-3xl font-700 sm:text-4xl">{meta.title}</h1>
-        <p className="mt-3 text-lg text-ink/70">{meta.description}</p>
+      <header className="mt-3 sm:mt-4">
+        <h1 className="font-display text-3xl font-700 leading-tight sm:text-4xl">{meta.title}</h1>
+        <p className="mt-2 max-w-3xl text-lg leading-snug text-ink/70 sm:mt-3">{meta.description}</p>
       </header>
 
-      <article className="guide-prose mt-8">{children}</article>
+      <article className="guide-prose mt-5 sm:mt-6">{children}</article>
     </div>
   );
 }
