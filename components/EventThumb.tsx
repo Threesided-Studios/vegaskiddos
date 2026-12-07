@@ -1,17 +1,26 @@
 import Image from "next/image";
 import type { KidEvent } from "@/lib/types";
-import { artTypeFor } from "@/lib/eventArt";
+import { artTypeFor, eventArtSrc } from "@/lib/eventArt";
 import { artFrame } from "@/lib/artFrame";
 
+const IMG_CDN = "https://img.vegaskiddos.com";
+
+/** Always a real type-pool (or override) URL. Never a blank or emoji box. */
+export function eventImageUrl(event: Pick<KidEvent, "id" | "title" | "description" | "image">): string {
+  if (event.image) return event.image;
+  const type = artTypeFor(event.title, event.description);
+  return `${IMG_CDN}${eventArtSrc(event.id, type.id)}`;
+}
+
 export function EventThumb({ event, priority = false }: { event: KidEvent; priority?: boolean }) {
-  if (event.image) {
+    const src = eventImageUrl(event);
     // Several art templates are a round vignette on a flat canvas; zoom those
     // so the artwork spans the full card width (see lib/artFrame.ts).
-    const { zoom, cx, cy } = artFrame(event.image);
+    const { zoom, cx, cy } = artFrame(src);
     const r = (n: number) => Math.round(n);
     const img = (
         <Image
-          src={event.image}
+          src={src}
           alt={event.venue ? `${event.title} — ${event.venue}` : event.title}
           fill
           // The thumb is a 120px-tall strip in a 1–3 column grid; "100vw" pulled
@@ -55,13 +64,3 @@ export function EventThumb({ event, priority = false }: { event: KidEvent; prior
       </div>
     );
   }
-  const v = artTypeFor(event.title, event.description);
-  return (
-    <div
-      className={`flex h-[120px] w-full items-center justify-center bg-gradient-to-br ${v.gradient}`}
-      aria-hidden
-    >
-      <span className="text-5xl drop-shadow-sm transition group-hover:scale-110">{v.emoji}</span>
-    </div>
-  );
-}

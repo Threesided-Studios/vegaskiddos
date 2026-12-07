@@ -192,6 +192,10 @@ export const HOLIDAY_VENUES: GuideVenue[] = [
     price: "paid",
     hoods: ["downtown"],
     featured: true,
+    image: {
+      src: `${HOLIDAY_IMG}/discovery-noon.webp`,
+      alt: "Illustrated children's museum atrium with a balloon drop, a DJ booth, and kids at craft tables",
+    },
     facts: [
       { label: "When", value: "Held Dec 31 last year, with a noon balloon drop. 2026 is not posted on the museum site yet; check the calendar before you go" },
       { label: "Also this season", value: "Elf Weekend is official: Nov 27–29, 10 a.m.–5 p.m." },

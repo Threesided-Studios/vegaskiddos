@@ -65,11 +65,11 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
         aria-label="Site"
         className="border-b border-ink/10 bg-white/60 text-sm font-700 xl:hidden"
       >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-1 gap-y-1 px-3 py-1.5">
-          <Link href="/" className={NAV_LINK}>{t(lang, "nav_events")}</Link>
-          <Link href="/features" className={NAV_LINK}>{t(lang, "nav_ideas")}</Link>
-          <Link href="/partners" className={NAV_LINK}>{t(lang, "nav_partners")}</Link>
-          <Link href="/about" className={NAV_LINK}>{t(lang, "nav_about")}</Link>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-0.5 gap-y-0 px-2 py-0.5 sm:px-3">
+          <Link href="/" className={`${NAV_LINK} px-2.5`}>{t(lang, "nav_events")}</Link>
+          <Link href="/features" className={`${NAV_LINK} px-2.5`}>{t(lang, "nav_ideas")}</Link>
+          <Link href="/partners" className={`${NAV_LINK} px-2.5`}>{t(lang, "nav_partners")}</Link>
+          <Link href="/about" className={`${NAV_LINK} px-2.5`}>{t(lang, "nav_about")}</Link>
           <LangToggle lang={lang} />
           <Link
             href="/donate"

@@ -147,7 +147,7 @@ export function FallGuideFilterBar({ copy }: { copy?: GuideFilterLabels } = {}) 
 }
 
 export function FallGuideFilterEmpty({
-  message = "Nothing in this combo — widen a filter.",
+  message = "Nothing in this combo. Try widening a filter.",
   resetLabel = "Reset filters",
 }: {
   message?: string;

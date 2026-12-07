@@ -146,6 +146,7 @@ const VENUE_ES: Record<string, { name: string; blurb: string; alt?: string; fact
   "discovery-noon": {
     name: "Noon Year's Eve en DISCOVERY Children's Museum",
     blurb: "Cuenta regresiva de Año Nuevo al mediodía, para llegar a casa a la hora de la siesta. Caída de globos, DJ y manualidades.",
+    alt: "Ilustración de un atrium de museo infantil con una caída de globos, una cabina de DJ y niños en mesas de manualidades",
     facts: [
       { label: "Cuándo", value: "El año pasado fue el 31 de diciembre, con una caída de globos al mediodía. El de 2026 todavía no está en el sitio del museo. Revisa el calendario antes de ir" },
       { label: "También esta temporada", value: "Elf Weekend sí es oficial: del 27 al 29 de noviembre, de 10 a.m. a 5 p.m." },

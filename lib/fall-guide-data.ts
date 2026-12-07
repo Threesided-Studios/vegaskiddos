@@ -86,6 +86,8 @@ export type GuideNeighborhood = {
   extraBullets: { label: string; url: string }[];
 };
 
+const FALL_IMG = "/guides/fall-halloween-2026";
+
 export const FLAGSHIP_VENUES: GuideVenue[] = [
   {
     id: "halloveen",
@@ -97,6 +99,10 @@ export const FLAGSHIP_VENUES: GuideVenue[] = [
     price: "paid",
     hoods: ["central"],
     featured: true,
+    image: {
+      src: `${FALL_IMG}/halloveen.webp`,
+      alt: "Kid-friendly Halloween evening in a desert forest with lights, a small train, and pumpkins",
+    },
     facts: [
       { label: "Dates", value: "Oct 2–4 and Oct 9–31, 2026" },
       { label: "Hours", value: "5:30–9 p.m. Sun–Thu; 5:30–9:30 p.m. Fri–Sat (OV press, Aug 2026)" },
@@ -115,6 +121,10 @@ export const FLAGSHIP_VENUES: GuideVenue[] = [
     price: "free",
     hoods: ["north"],
     featured: true,
+    image: {
+      src: `${FALL_IMG}/viva-patch.webp`,
+      alt: "Family picking pumpkins in a Las Vegas desert pumpkin patch",
+    },
     facts: [
       { label: "Dates", value: "Oct 9–30, 2026 (official page)" },
       { label: "Entry", value: "Free $0 RSVP, 1 registration per group (TicketSpice)" },
@@ -133,6 +143,10 @@ export const FLAGSHIP_VENUES: GuideVenue[] = [
     ages: ["toddler", "kids"],
     price: "free",
     hoods: ["north"],
+    image: {
+      src: `${FALL_IMG}/viva-trunk.webp`,
+      alt: "Trunk-or-treat in a Las Vegas parking lot at sunset, kids in costumes walking toward decorated cars",
+    },
     facts: [
       { label: "When", value: "Oct 30, 2 p.m., free registration" },
       { label: "Where", value: "Craig Ranch Regional Park, North Las Vegas" },
@@ -148,6 +162,10 @@ export const FLAGSHIP_VENUES: GuideVenue[] = [
     price: "paid",
     hoods: ["central"],
     featured: true,
+    image: {
+      src: `${FALL_IMG}/haunted-harvest.webp`,
+      alt: "Family walking a desert path at harvest sunset past cactus, pumpkins, and a lit preserve building",
+    },
     facts: [
       { label: "Dates", value: "Oct 22–25, 2026, 6–8:30 p.m.; members early entry 4 p.m." },
       {
@@ -169,6 +187,10 @@ export const FLAGSHIP_VENUES: GuideVenue[] = [
     price: "paid",
     hoods: ["henderson"],
     featured: true,
+    image: {
+      src: `${FALL_IMG}/trick-or-treat-fest.webp`,
+      alt: "Outdoor trick-or-treat festival in a desert museum courtyard with a decorated cactus and treat booths",
+    },
     facts: [
       { label: "Dates", value: "Oct 16–17, 2026 (fest site)" },
       { label: "Tickets", value: "TBA on trickortreatfestlv.com; county listing ~$15, confirm on fest site" },
@@ -185,6 +207,10 @@ export const FLAGSHIP_VENUES: GuideVenue[] = [
     ages: ["toddler", "kids", "tweens"],
     price: "paid",
     hoods: ["downtown"],
+    image: {
+      src: `${FALL_IMG}/discovery-kids.webp`,
+      alt: "Bright children's museum play atrium with a climbing tower and desert light in the windows",
+    },
     facts: [],
   },
 ];
