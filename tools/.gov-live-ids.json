@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-09T01:22:28.253Z",
+  "ranAt": "2026-12-10T05:51:21.381Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
@@ -12,9 +12,11 @@
         "colv:12641",
         "colv:12638",
         "colv:12491",
+        "colv:12694",
         "colv:12685",
         "colv:12676",
         "series:City of Las Vegas|phantom of charleston heights arts center a night of sir andrew lloyd webber|charleston heights arts center",
+        "colv:12693",
         "colv:12658",
         "series:City of Las Vegas|rainbow company youth theatre presents shrek the musical|charleston heights arts center",
         "colv:12660",
@@ -38,6 +40,22 @@
         "cc:/calendar/county-commissioners-district-e/121226-flannels-flapjacks"
       ],
       "maxStart": "2026-12-23T10:00:00-07:00"
+    },
+    "City of Henderson": {
+      "ids": [
+        "series:City of Henderson|art exhibit nevada s cultural landscapes|city of henderson",
+        "series:City of Henderson|art exhibit six ways of seeing|city of henderson",
+        "series:City of Henderson|christmas story time cooking|city of henderson",
+        "hen:6318:2026-12-12",
+        "hen:6538:2026-12-15",
+        "hen:6558:2026-12-16",
+        "hen:6565:2026-12-16",
+        "hen:6434:2026-12-18",
+        "hen:6526:2026-12-19",
+        "hen:6603:2027-01-02",
+        "hen:6617:2027-01-06"
+      ],
+      "maxStart": "2027-01-06T09:00:00-07:00"
     }
   }
 }
