@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-10T05:51:21.381Z",
+  "ranAt": "2026-12-11T07:43:21.420Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
@@ -36,7 +36,6 @@
         "cc:/calendar/county-commissioners-district-g/122326-deck-the-halls",
         "cc:/calendar/county-commission-district-a/121926-mingle-with-kris-kringle",
         "cc:/calendar/county-commissioners-district-c/121126-holiday-market",
-        "cc:/calendar/county-commissioners-district-e/121026-happy-holidales-parkdale",
         "cc:/calendar/county-commissioners-district-e/121226-flannels-flapjacks"
       ],
       "maxStart": "2026-12-23T10:00:00-07:00"
@@ -53,9 +52,10 @@
         "hen:6434:2026-12-18",
         "hen:6526:2026-12-19",
         "hen:6603:2027-01-02",
-        "hen:6617:2027-01-06"
+        "hen:6617:2027-01-06",
+        "hen:6639:2027-01-08"
       ],
-      "maxStart": "2027-01-06T09:00:00-07:00"
+      "maxStart": "2027-01-08T18:00:00-07:00"
     }
   }
 }
