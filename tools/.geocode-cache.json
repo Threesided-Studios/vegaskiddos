@@ -502,5 +502,13 @@
   "4505 South Maryland Parkway Las Vegas, NV 89154": {
     "lat": 36.1079411,
     "lng": -115.1439051
+  },
+  "360 Promenade Pl,, Las Vegas, 89106": {
+    "lat": 36.1687449,
+    "lng": -115.1526416
+  },
+  "5175 E. Tropicana Ave., Las Vegas, 89122": {
+    "lat": 36.0998022,
+    "lng": -115.0603488
   }
 }
