@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-14T05:48:11.847Z",
+  "ranAt": "2026-12-15T12:07:00.723Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
@@ -37,7 +37,7 @@
       "ids": [
         "series:City of Henderson|art exhibit nevada s cultural landscapes|city of henderson",
         "series:City of Henderson|art exhibit six ways of seeing|city of henderson",
-        "series:City of Henderson|christmas story time cooking|city of henderson",
+        "hen:6563:2026-12-15",
         "hen:6538:2026-12-15",
         "hen:6558:2026-12-16",
         "hen:6565:2026-12-16",
@@ -45,9 +45,11 @@
         "hen:6526:2026-12-19",
         "hen:6603:2027-01-02",
         "hen:6617:2027-01-06",
-        "hen:6639:2027-01-08"
+        "hen:6639:2027-01-08",
+        "hen:6671:2027-01-29",
+        "hen:6673:2027-01-29"
       ],
-      "maxStart": "2027-01-08T18:00:00-07:00"
+      "maxStart": "2027-01-29T18:00:00-07:00"
     }
   }
 }
