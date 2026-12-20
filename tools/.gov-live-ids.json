@@ -1,10 +1,8 @@
 {
-  "ranAt": "2026-12-19T19:12:52.800Z",
+  "ranAt": "2026-12-20T19:26:36.081Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
-        "colv:12435",
-        "colv:12641",
         "colv:12638",
         "colv:12491",
         "colv:12694",
@@ -27,8 +25,7 @@
     },
     "Clark County": {
       "ids": [
-        "cc:/calendar/county-commissioners-district-g/122326-deck-the-halls",
-        "cc:/calendar/county-commission-district-a/121926-mingle-with-kris-kringle"
+        "cc:/calendar/county-commissioners-district-g/122326-deck-the-halls"
       ],
       "maxStart": "2026-12-23T10:00:00-07:00"
     },
@@ -36,7 +33,6 @@
       "ids": [
         "series:City of Henderson|art exhibit nevada s cultural landscapes|city of henderson",
         "series:City of Henderson|art exhibit six ways of seeing|city of henderson",
-        "hen:6526:2026-12-19",
         "hen:6603:2027-01-02",
         "hen:6617:2027-01-06",
         "hen:6639:2027-01-08",

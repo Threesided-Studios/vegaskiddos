@@ -510,5 +510,9 @@
   "5175 E. Tropicana Ave., Las Vegas, 89122": {
     "lat": 36.0998022,
     "lng": -115.0603488
+  },
+  "250 S Green Valley Pkwy, Henderson, NV 89012": {
+    "lat": 36.017782,
+    "lng": -115.0830486
   }
 }
