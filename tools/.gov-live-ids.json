@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-20T19:26:36.081Z",
+  "ranAt": "2026-12-21T22:41:48.077Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
@@ -8,20 +8,26 @@
         "colv:12694",
         "colv:12685",
         "colv:12676",
+        "colv:12716",
         "series:City of Las Vegas|phantom of charleston heights arts center a night of sir andrew lloyd webber|charleston heights arts center",
         "colv:12693",
         "colv:12658",
+        "colv:12709",
         "series:City of Las Vegas|rainbow company youth theatre presents shrek the musical|charleston heights arts center",
         "colv:12660",
+        "colv:12708",
         "colv:12657",
+        "colv:12710",
         "colv:12661",
         "colv:12662",
+        "colv:12711",
         "colv:12663",
         "colv:12664",
         "series:City of Las Vegas|rainbow company youth theatre presents she kills monsters|charleston heights arts center",
-        "colv:12461"
+        "colv:12461",
+        "colv:12712"
       ],
-      "maxStart": "2027-05-01T19:30:00-07:00"
+      "maxStart": "2027-05-06T13:00:00-07:00"
     },
     "Clark County": {
       "ids": [
