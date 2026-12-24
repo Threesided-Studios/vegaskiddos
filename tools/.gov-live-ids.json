@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-23T20:49:39.214Z",
+  "ranAt": "2026-12-24T20:45:50.366Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
@@ -27,12 +27,6 @@
         "colv:12712"
       ],
       "maxStart": "2027-05-06T13:00:00-07:00"
-    },
-    "Clark County": {
-      "ids": [
-        "cc:/calendar/county-commissioners-district-g/122326-deck-the-halls"
-      ],
-      "maxStart": "2026-12-23T10:00:00-07:00"
     },
     "City of Henderson": {
       "ids": [
