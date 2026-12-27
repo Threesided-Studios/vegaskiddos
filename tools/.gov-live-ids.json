@@ -1,9 +1,8 @@
 {
-  "ranAt": "2026-12-26T19:31:45.717Z",
+  "ranAt": "2026-12-27T19:55:23.803Z",
   "sources": {
     "City of Las Vegas": {
       "ids": [
-        "colv:12491",
         "colv:12694",
         "colv:12685",
         "colv:12676",
@@ -27,6 +26,19 @@
         "colv:12712"
       ],
       "maxStart": "2027-05-06T13:00:00-07:00"
+    },
+    "City of Henderson": {
+      "ids": [
+        "series:City of Henderson|art exhibit nevada s cultural landscapes|city of henderson",
+        "series:City of Henderson|art exhibit six ways of seeing|city of henderson",
+        "hen:6603:2027-01-02",
+        "hen:6617:2027-01-06",
+        "hen:6639:2027-01-08",
+        "series:City of Henderson|new family trivia|city of henderson",
+        "hen:6671:2027-01-29",
+        "hen:6673:2027-01-29"
+      ],
+      "maxStart": "2027-01-29T18:00:00-07:00"
     }
   }
 }
